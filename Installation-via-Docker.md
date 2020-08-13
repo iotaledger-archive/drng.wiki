@@ -50,7 +50,7 @@ To check if the DKG phase was successful, you can query the drand daemon by eith
 docker exec -d drand show chain-info
 ```
 
-or just use the `/info` API endpoint (e.g., http://95.56.33.22:1235/info). Note that the public API endpoints are linked to the `public-listen` port. You should get as response something like:
+or just use the `/info` API endpoint (e.g., `http://95.56.33.22:1235/info`). Note that the public API endpoints are linked to the `public-listen` port. You should get as response something like:
 
 ```
 {"public_key":"884bc65f1d156d84e2bd2e794320dc29600290ca7c83fefb2455fbe2a07f2ae4f969f39de6b67b8005e3a328bb0196de",
@@ -59,3 +59,5 @@ or just use the `/info` API endpoint (e.g., http://95.56.33.22:1235/info). Note 
 "hash":"62611117108ca7426908e019fbbb5dd85a25a5f8fff0f11a751bc1085945d91c",
 "groupHash":"2cf2a305324d4fcc1b9b23132be3380b2a4b3711985dd46bd10f2183bbd4e6cb"} 
 ```
+
+The `public_key` correspond to the distributed public key you will need to use on your GoShimmer node to configure the dRNG.
