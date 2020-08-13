@@ -1,3 +1,4 @@
+To be able to use the dRNG you must run a GoShimmer version >= v0.2.4.
 Both committee members and all of the other nodes in the network must configure the `drng` section of the GoShimmer `config.json` file. For example:
 
 ```yaml
