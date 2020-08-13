@@ -6,3 +6,4 @@ Contents
    * [Via Docker](https://github.com/iotaledger/drng/wiki/Docker)
    * [Via Binary/Go](https://github.com/iotaledger/drng/wiki/Manual)
 * [GoShimmer setup](https://github.com/iotaledger/drng/wiki/GoShimmer)
+* [Demo](https://github.com/iotaledger/drng/wiki/Demo)
