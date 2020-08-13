@@ -61,3 +61,12 @@ or just use the `/info` API endpoint (e.g., `http://95.56.33.22:1235/info`). Not
 ```
 
 The `public_key` correspond to the distributed public key you will need to use on your GoShimmer node to configure the dRNG.
+
+Since each committee member must share its GoShimmer node's public key, we recommend to set a static `autopeering.seed` in the `config.json` of GoShimmer. For instance:
+```yaml
+"autopeering": {
+   "seed":"base58:9q491c3YWjbPwLmF2WD95YmCgh61j2kenCKHfGfByoWi"
+}
+```  
+In this way, even if the db gets deleted, you will always reuse the same identity. 
+You can then find your node's public key by querying the GoShimmer API `/info` endpoint.
