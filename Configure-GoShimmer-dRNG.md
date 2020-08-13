@@ -1,4 +1,4 @@
-Both committee members and all of the other nodes in the network must configure the `drng` section pithing the GoShimmer `config.json` file. For example:
+Both committee members and all of the other nodes in the network must configure the `drng` section of the GoShimmer `config.json` file. For example:
 
 ```yaml
 "drng": {
