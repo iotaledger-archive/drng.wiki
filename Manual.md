@@ -52,13 +52,14 @@ commands to the daemon is to use the control functionalities.  The control
 client has to run on the same server as the drand daemon, so only drand
 administrators can issue command to their drand daemons.
 ```bash
-drand start --tls-disable --goshimmerAPIurl <http://address:port> 
+drand start --tls-disable --goshimmerAPIurl <http://address:port> --instanceID <uint32>
 ```
 For example:
 ```bash
-drand start --tls-disable --private-listen 0.0.0.0:8000 --public-listen 0.0.0.0:8081 --goshimmerAPIurl "http://172.16.222.5:8080" 
+drand start --tls-disable --private-listen 0.0.0.0:8000 --public-listen 0.0.0.0:8081 --goshimmerAPIurl "http://172.16.222.5:8080" --instanceID 1
 ```
 Where `private-listen` and `public-listen` define the private and public API endpoints respectively.
+`instanceID`: must be set to the dRNG instanceID of the specific committee. Default value is 1 and it is used for the official community-based committee. If you wish to create your own, it must be changed to a different value.
 
 *Note:* altough running drand without *TLS* makes the protocol insecure, we suggest doing so to lower the entry barrier for being able to run a drand server.
 
