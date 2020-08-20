@@ -1,7 +1,3 @@
-### Official release
-Please go use the latest drand binary in the
-[release page](https://github.com/iotaledger/drng/releases).
-
 ### Manual installation
 Drand can be installed via [Golang](https://golang.org/). 
 By default, drand saves the configuration
