@@ -50,3 +50,26 @@ goshimmer:
       - "8080:8080/tcp" # webApi
       - "8081:8081/tcp" # dashboard
 ```
+
+Once you have your GoShimmer node running, you can get its Public Key by using the API endpoint `/info`. For instance:
+```json
+	
+version	"v0.3.0"
+networkVersion	7
+synced	true
+beacons	
+   public_key	"Gm7W191NDnqyF7KJycZqK7V6ENLwqxTwoKQN4SmpkB24"
+   msg_id	"3rPaxj2waSFELvPvP68SaPnCQcQFSQQqpcSdpXyT3H7Sp6X4SZuoFzw1oNebQ3pUhM5Pb8dmmZw7QcRyqfmVu6wZ"
+   sent_time	1598429698692117800
+   synced	true	
+   public_key	"9DB3j9cWYSuEEtkvanrzqkzCQMdH1FGv3TawJdVbDxkd"
+   msg_id	"35hwTuxefJGiXGAvnZD2MwQXpUKxczonFvKZ537AzPcuErEYARAGzy9EXxAbWmSvHfFqRELkqmdB9uPwFTzmjhyr"
+   sent_time	1598429692989803000
+   synced	true
+identityID	"CRPFWYijV1T"
+**publicKey	"GUdTwLDb6t6vZ7X5XzEnjFNDEVPteU7tVQ9nzKLfPjdo"**
+solidMessageCount	1131903
+totalMessageCount	1131903
+enabledPlugins	
+disabledPlugins	
+```
