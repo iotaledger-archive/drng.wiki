@@ -73,4 +73,4 @@ enabledPlugins
 disabledPlugins	
 ```
 
-The field we are interested here is `publicKey`, the one right after `identityID` (to not be confused with `public_key` in the `beacons` section). You will need to use your `publicKey` as part of the `drng` section of the GoShimmer node configuration (see [GoSimmer setup] ()) 
+The field we are interested here is `publicKey`, the one right after `identityID` (to not be confused with `public_key` in the `beacons` section). You will need to use your `publicKey` as part of the `drng` section of the GoShimmer node configuration (see [GoSimmer setup] (https://github.com/iotaledger/drng/wiki/GoShimmer)) 
