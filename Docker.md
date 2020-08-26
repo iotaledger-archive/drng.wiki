@@ -64,7 +64,7 @@ where `period` defines the interval at which new randomness will be generated, i
 To check if the DKG phase was successful, you can query the drand daemon by either running:
 
 ```bash
-docker exec -d drand show chain-info
+docker exec -d <NAME-OF-THE-DRAND-CONTAINER> drand show chain-info
 ```
 
 or just use the `/info` API endpoint (e.g., `http://95.56.33.22:1235/info`). Note that the public API endpoints are linked to the `public-listen` port. You should get as response something like:
@@ -86,4 +86,4 @@ Since each committee member must share its GoShimmer node's public key, we recom
 }
 ```  
 In this way, even if the db gets deleted, you will always reuse the same identity. 
-You can then find your node's public key by querying the GoShimmer API `/info` endpoint.
+You can then find your node's public key by querying the GoShimmer API `/info` endpoint. For more info on this, please refer to [Create a static GoShimmer identity]()
