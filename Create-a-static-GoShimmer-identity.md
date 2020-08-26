@@ -52,7 +52,7 @@ goshimmer:
 ```
 
 Once you have your GoShimmer node running, you can get its Public Key by using the API endpoint `/info`. For instance:
-```json
+```
 	
 version	"v0.3.0"
 networkVersion	7
