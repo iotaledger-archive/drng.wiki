@@ -2,7 +2,7 @@
 
 Contents
 * [Home / FAQ](https://github.com/iotaledger/drng/wiki)
-* [Committee setup](https://github.com/iotaledger/drng/wiki/Ccommittee-setup)
+* [Committee setup](https://github.com/iotaledger/drng/wiki/Committee-setup)
    * [Create a static GoShimmer identity](https://github.com/iotaledger/drng/wiki/Create-a-static-GoShimmer-identity)
    * [Via Docker](https://github.com/iotaledger/drng/wiki/Docker)
    * [Via Binary/Go](https://github.com/iotaledger/drng/wiki/Manual)
