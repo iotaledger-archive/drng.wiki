@@ -52,8 +52,7 @@ goshimmer:
 ```
 
 Once you have your GoShimmer node running, you can get its Public Key by using the API endpoint `/info`. For instance:
-```
-	
+```json
 version	"v0.3.0"
 networkVersion	7
 synced	true
@@ -67,9 +66,11 @@ beacons
    sent_time	1598429692989803000
    synced	true
 identityID	"CRPFWYijV1T"
-**publicKey	"GUdTwLDb6t6vZ7X5XzEnjFNDEVPteU7tVQ9nzKLfPjdo"**
+publicKey	"GUdTwLDb6t6vZ7X5XzEnjFNDEVPteU7tVQ9nzKLfPjdo"
 solidMessageCount	1131903
 totalMessageCount	1131903
 enabledPlugins	
 disabledPlugins	
 ```
+
+The field we are interested here is `publicKey`, the one right after `identityID` (to not be confused with `public_key` in the `beacons` section). You will need to use your `publicKey` as part of the `drng` section of the GoShimmer node configuration (see [GoSimmer setup] ()) 
