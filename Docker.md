@@ -86,4 +86,4 @@ Since each committee member must share its GoShimmer node's public key, we recom
 }
 ```  
 In this way, even if the db gets deleted, you will always reuse the same identity. 
-You can then find your node's public key by querying the GoShimmer API `/info` endpoint. For more info on this, please refer to [Create a static GoShimmer identity]()
+You can then find your node's public key by querying the GoShimmer API `/info` endpoint. For more info on this, please refer to [Create a static GoShimmer identity](https://github.com/iotaledger/drng/wiki/Create-a-static-GoShimmer-identity)
