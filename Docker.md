@@ -32,10 +32,18 @@ docker-compose up -d
 
 This will start the docker container and drand will automatically generate a keypair and place it inside the `data/key/` folder.
 
-Once the docker container is up and running, you can start issuing command. If you want to start a distributed key generation (DKG) process, you can run:
+You can check that your drand container is running by issuing the command: `docker ps`. It should output something like:
+```
+CONTAINER ID        IMAGE                          COMMAND                  CREATED             STATUS              PORTS                                            NAMES
+385a4abe08e4        angelocapossele/drand:1.1.1    "/usr/local/bin/entr…"   13 days ago         Up 13 days          0.0.0.0:1801->8000/tcp, 0.0.0.0:1901->8081/tcp   drand_drand_1_1
+```
+
+Take note of the `NAME` of your container (last field). You need to use this name to issue commands to your drand node via `docker exec`.
+
+To start a distributed key generation (DKG) process, you can run:
 
 ```bash
-docker exec -d --connect "leader_addr:port" --tls-disable --nodes 5 --threshold 3 --secret "secret_string"
+docker exec -d <NAME-OF-THE-DRAND-CONTAINER> drand share --connect "leader_addr:port" --tls-disable --nodes 5 --threshold 3 --secret "secret_string"
 ``` 
 
 where `leader_addr:port` is the public address and port of the leader node (the one initiating the protocol), `nodes` is the number of participating drand nodes, `threshold ` is the BLS threshold, and `secret` is a common secret shared among all of the participants.
@@ -44,6 +52,14 @@ The common secret must be agreed upon before starting the DKG phase. To generate
 ```bash
 openssl rand -base64 32
 ```
+
+Please note that one of the committee members must act as a leader (the only difference is that it will give the start to bootstrap this phase). As such, its command will be different:
+
+```bash
+docker exec -d <NAME-OF-THE-DRAND-CONTAINER> drand share --leader --tls-disable --nodes 5 --threshold 3 --secret "secret_string" --period 10s
+``` 
+
+where `period` defines the interval at which new randomness will be generated, in this case every 10 seconds. Always start first with the leader, and only after with the rest of the committee.
 
 To check if the DKG phase was successful, you can query the drand daemon by either running:
 
