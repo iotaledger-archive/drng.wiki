@@ -18,10 +18,11 @@ services:
     ports:
       - "0.0.0.0:1234:8000"
       - "0.0.0.0:1235:8081"
+      - "0.0.0.0:1236:1236"
     environment:
       - DRAND_PUBLIC_ADDRESS=95.56.33.22:1234
     entrypoint: /usr/local/bin/entrypoint.sh
-    command: start --verbose --private-listen 0.0.0.0:8000 --public-listen 0.0.0.0:8081 --tls-disable --goshimmerAPIurl "http://35.126.87.19:8080" --instanceID 1
+    command: start --verbose --private-listen 0.0.0.0:8000 --public-listen 0.0.0.0:8081 --tls-disable --goshimmerAPIurl "http://35.126.87.19:8080" --instanceID 1 --metrics "0.0.0.0:1236"
     restart: unless-stopped
 ```
 
@@ -46,7 +47,7 @@ To start a distributed key generation (DKG) process, you can run:
 docker exec -d <NAME-OF-THE-DRAND-CONTAINER> drand share --connect "leader_addr:port" --tls-disable --nodes 5 --threshold 3 --secret "secret_string"
 ``` 
 
-where `leader_addr:port` is the public address and port of the leader node (the one initiating the protocol), `nodes` is the number of participating drand nodes, `threshold ` is the BLS threshold, and `secret` is a common secret shared among all of the participants.
+where `leader_addr:port` is the public address and port of the leader node (the one initiating the protocol), `nodes` is the number of participating drand nodes, `threshold ` is the BLS threshold, `secret` is a common secret shared among all of the participants and `metrics` is the config parameter to enable the collection of metrics via prometheus.
 The common secret must be agreed upon before starting the DKG phase. To generate such a secret you can, for example use:
 
 ```bash
@@ -56,10 +57,10 @@ openssl rand -base64 32
 Please note that one of the committee members must act as a leader (the only difference is that it will give the start to bootstrap this phase). As such, its command will be different:
 
 ```bash
-docker exec -d <NAME-OF-THE-DRAND-CONTAINER> drand share --leader --tls-disable --nodes 5 --threshold 3 --secret "secret_string" --period 10s
+docker exec -d <NAME-OF-THE-DRAND-CONTAINER> drand share --leader --tls-disable --nodes 5 --threshold 3 --secret "secret_string" --period 10s --catchup-period 0
 ``` 
 
-where `period` defines the interval at which new randomness will be generated, in this case every 10 seconds. Always start first with the leader, and only after with the rest of the committee.
+where `period` defines the interval at which new randomness will be generated, in this case every 10 seconds and `catchup-period` defines how often run the catch-up with the other nodes (0 is the fastest). Always start first with the leader, and only after with the rest of the committee.
 
 To check if the DKG phase was successful, you can query the drand daemon by either running:
 
