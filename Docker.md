@@ -44,10 +44,10 @@ Take note of the `NAME` of your container (last field). You need to use this nam
 To start a distributed key generation (DKG) process, you can run:
 
 ```bash
-docker exec -d <NAME-OF-THE-DRAND-CONTAINER> drand share --connect "leader_addr:port" --tls-disable --nodes 5 --threshold 3 --secret "secret_string"
+docker exec -d <NAME-OF-THE-DRAND-CONTAINER> drand share --connect "leader_addr:port" --tls-disable --nodes 5 --threshold 3 --secret "secret_string" --catchup-period 0
 ``` 
 
-where `leader_addr:port` is the public address and port of the leader node (the one initiating the protocol), `nodes` is the number of participating drand nodes, `threshold ` is the BLS threshold, `secret` is a common secret shared among all of the participants and `metrics` is the config parameter to enable the collection of metrics via prometheus.
+where `leader_addr:port` is the public address and port of the leader node (the one initiating the protocol), `nodes` is the number of participating drand nodes, `threshold ` is the BLS threshold, `secret` is a common secret shared among all of the participants and `catchup-period` defines how often run the catch-up with the other nodes (0 is the fastest).  
 The common secret must be agreed upon before starting the DKG phase. To generate such a secret you can, for example use:
 
 ```bash
@@ -60,7 +60,7 @@ Please note that one of the committee members must act as a leader (the only dif
 docker exec -d <NAME-OF-THE-DRAND-CONTAINER> drand share --leader --tls-disable --nodes 5 --threshold 3 --secret "secret_string" --period 10s --catchup-period 0
 ``` 
 
-where `period` defines the interval at which new randomness will be generated, in this case every 10 seconds and `catchup-period` defines how often run the catch-up with the other nodes (0 is the fastest). Always start first with the leader, and only after with the rest of the committee.
+where `period` defines the interval at which new randomness will be generated, in this case every 10 seconds. Always start first with the leader, and only after with the rest of the committee.
 
 To check if the DKG phase was successful, you can query the drand daemon by either running:
 
