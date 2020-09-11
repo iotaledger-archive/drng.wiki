@@ -52,7 +52,7 @@ drand start --tls-disable --goshimmerAPIurl <http://address:port> --instanceID <
 ```
 For example:
 ```bash
-drand start --tls-disable --private-listen 0.0.0.0:8000 --public-listen 0.0.0.0:8081 --goshimmerAPIurl "http://172.16.222.5:8080" --instanceID 1
+drand start --tls-disable --private-listen 0.0.0.0:8000 --public-listen 0.0.0.0:8081 --goshimmerAPIurl "http://172.16.222.5:8080" --instanceID 1 --metric 0.0.0.0:1236
 ```
 Where `private-listen` and `public-listen` define the private and public API endpoints respectively.
 `instanceID`: must be set to the dRNG instanceID of the specific committee. Default value is 1 and it is used for the official community-based committee. If you wish to create your own, it must be changed to a different value.
