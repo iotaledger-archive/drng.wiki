@@ -1,7 +1,7 @@
 Before starting, we recommend that you create and set a static identity for your GoShimmer node. To do that, you will need to generate a random 32byte autopeering seed. You can use `openssl` or the `rand-seed` tool we provide under the GoShimmer folder `tools/rand-seed`.
 For example, by running:
 * `openssl rand -base64 32`: generates a random 32 byte sequence encoded in base64. The output should look like: `gP0uRLhwBG2yJJmnLySX4S4R5G250Z3dbN9yBR6VSyY=`
-* `go run main.go` under the GoShimmer folder `tools/rand-seed`: generates a random 32 byte sequence encoded in both base64 and base58. The output should look like:
+* `go run main.go` under the GoShimmer folder `tools/rand-seed`: generates a random 32 byte sequence encoded in both base64 and base58. The output is written into the file `random-seed.txt` and should look like:
 ```
 base64:nQW9MhNSLpIqBUiZe90XI320g680zxFoB1UIK09Acus=
 base58:BZx5tDLymckUV5wiswXJtajgQrBEzTBBRR4uGfr1YNGS
