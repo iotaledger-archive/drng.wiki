@@ -4,7 +4,7 @@ By default, the drand image is pulled from the docker-hub repo `angelocapossele/
 The docker-compose file must be updated with some information, specifically:
 * `DRAND_PUBLIC_ADDRESS`: must correspond to your public IP and the public reachable port associated to the private listen.
 * `goshimmerAPIurl`: must be set to the reachable GoShimmer API endpoint to allow the drand daemon to publish new randomness into the Tangle.
-* `instanceID`: must be set to the dRNG instanceID of the specific committee. Default value is 1 and it is used for the official community-based committee. If you wish to create your own, it must be changed to a different value.
+* `instanceID`: must be set to the dRNG instanceID of the specific committee. Reserved values are *1* and *1339* used for the official Pollen and X-Team community-based committee respectively. If you wish to create your own committee, *it must be used a different value*.
 
 For example, a valid configuration would look like:
 ```yaml
@@ -22,7 +22,7 @@ services:
     environment:
       - DRAND_PUBLIC_ADDRESS=95.56.33.22:1234
     entrypoint: /usr/local/bin/entrypoint.sh
-    command: start --verbose --private-listen 0.0.0.0:8000 --public-listen 0.0.0.0:8081 --tls-disable --goshimmerAPIurl "http://35.126.87.19:8080" --instanceID 1 --metrics "0.0.0.0:1236"
+    command: start --verbose --private-listen 0.0.0.0:8000 --public-listen 0.0.0.0:8081 --tls-disable --goshimmerAPIurl "http://35.126.87.19:8080" --instanceID 9999 --metrics "0.0.0.0:1236"
     restart: unless-stopped
 ```
 
