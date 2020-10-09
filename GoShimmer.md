@@ -27,6 +27,5 @@ Alternatively, you can set these parameters by using the command flags. For exam
 ```
 --drng.custom.instanceID=9999
 --drng.custom.threshold=3
---drng.custom.distributedPubKey=8ed27b059bbb314966660d1fb2ce5b146e6af33d729ab434c5024049c7b9f826eb354db991e4e81d4c820d2d024c8c2b
 --drng.custom.committeeMembers=CjUsn86jpFHWnSCx3NhWfU4Lk16mDdy1Hr7ERSTv3xn9,C8x1QxsPWtpQ1LLzzQeLBKEpgSLdBfViLDTQXYdtNupB,2BSJEN4dQrQMdZpXQnjEA1GU7cWBYyV1AZJkKZrsSHmT,97qZKq2m6hbbWcoZrnYrP5gdHxoNMwxdjFR5xM826BHP,D4rCPFGG8WzCU3uKDBbqzFz5vZDg6z5QkUbUG3zNkg9V
 ```
