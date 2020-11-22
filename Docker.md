@@ -1,5 +1,5 @@
 Under the folder `Docker`, we provide a `docker-compose` file to run the drand deamon.
-By default, the drand image is pulled from the docker-hub repo `angelocapossele/drand:1.1.1`. If instead, you would like to rebuild the image by yourself, we include in the root folder of the repository a `dockerfile`.
+By default, the drand image is pulled from the docker-hub repo `angelocapossele/drand:1.1.3`. If instead, you would like to rebuild the image by yourself, we include in the root folder of the repository a `dockerfile`.
 
 The docker-compose file must be updated with some information, specifically:
 * `DRAND_PUBLIC_ADDRESS`: must correspond to your public IP and the public reachable port associated to the private listen.
