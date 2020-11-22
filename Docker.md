@@ -13,6 +13,7 @@ version: '3'
 services:
   drand:
     image: angelocapossele/drand:1.1.3
+    container_name: drand
     volumes:
       - ./data:/root/.drand
     ports:
