@@ -12,7 +12,7 @@ version: '3'
 
 services:
   drand:
-    image: angelocapossele/drand:1.1.3
+    image: angelocapossele/drand:v1.1.4
     container_name: drand
     volumes:
       - ./data:/root/.drand
@@ -37,7 +37,7 @@ This will start the docker container and drand will automatically generate a key
 You can check that your drand container is running by issuing the command: `docker ps`. It should output something like:
 ```
 CONTAINER ID        IMAGE                          COMMAND                  CREATED             STATUS              PORTS                                            NAMES
-385a4abe08e4        angelocapossele/drand:1.1.3    "/usr/local/bin/entr…"   13 days ago         Up 13 days          0.0.0.0:1801->8000/tcp, 0.0.0.0:1901->8081/tcp   drand_drand_1_1
+385a4abe08e4        angelocapossele/drand:v1.1.4    "/usr/local/bin/entr…"   13 days ago         Up 13 days          0.0.0.0:1801->8000/tcp, 0.0.0.0:1901->8081/tcp   drand_drand_1_1
 ```
 
 Take note of the `NAME` of your container (last field). You need to use this name to issue commands to your drand node via `docker exec`.
