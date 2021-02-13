@@ -69,7 +69,8 @@ To check if the DKG phase was successful, you can query the drand daemon by eith
 docker exec -d <NAME-OF-THE-DRAND-CONTAINER> drand show chain-info
 ```
 
-or just use the `/info` API endpoint (e.g., `http://95.56.33.22:1235/info`). Note that the public API endpoints are linked to the `public-listen` port. You should get as response something like:
+You can also use `curl -s localhost:1235/info | grep -Po '(?<="public_key":")[^"]*'`,  
+`curl -s localhost:1235/info | jq -r .public_key` or just the `/info` API endpoint (e.g., `http://95.56.33.22:1235/info`). Note that the public API endpoints are linked to the `public-listen` port. You should get as response something like:
 
 ```
 {"public_key":"884bc65f1d156d84e2bd2e794320dc29600290ca7c83fefb2455fbe2a07f2ae4f969f39de6b67b8005e3a328bb0196de",
