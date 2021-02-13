@@ -88,4 +88,7 @@ following:
 drand show chain-info
 ```
 
-Otherwise, you can use the exposed API: `/info`.
+Otherwise, you can also use  
+`curl -s localhost:8081/info | grep -Po '(?<="public_key":")[^"]*'`,  
+`curl -s localhost:8081/info | jq -r .public_key`  
+or the exposed API: `/info`.
