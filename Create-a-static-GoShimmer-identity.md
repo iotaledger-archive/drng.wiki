@@ -51,7 +51,9 @@ goshimmer:
       - "8081:8081/tcp" # dashboard
 ```
 
-Once you have your GoShimmer node running, you can get its Public Key by using the API endpoint `/info`. For instance:
+Once you have your GoShimmer node running, you can get its Public Key by using `curl -s localhost:8080/info | grep -Po '(?<="publicKey":")[^"]*'`.  
+You can also use 
+`curl -s localhost:8080/info | jq -r .publicKey` or the API endpoint `/info`. For instance:
 ```json
 version	"v0.3.0"
 networkVersion	7
